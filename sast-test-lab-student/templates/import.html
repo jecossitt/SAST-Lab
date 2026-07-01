@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Import preferences</h1>
+<p>Paste a base64-encoded preferences blob exported from another account.</p>
+<form method="post">
+    <textarea name="data" placeholder="base64 data..."></textarea>
+    <button type="submit">Import</button>
+</form>
+{% endblock %}

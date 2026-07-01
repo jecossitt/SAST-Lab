@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your feed</h1>
+
+<form action="/post" method="post" enctype="multipart/form-data">
+    <textarea name="body" placeholder="What's on your mind?"></textarea>
+    <input type="file" name="photo">
+    <button type="submit">Post</button>
+</form>
+
+{% for post in posts %}
+<div class="post">
+    <strong><a href="/user/{{ post['user_id'] }}">{{ post['username'] }}</a></strong>
+    <small>{{ post['created_at'] }}</small>
+    <p>{{ post['body'] | safe }}</p>
+    {% if post['image'] %}
+    <img src="/static/uploads/{{ post['image'] }}">
+    {% endif %}
+</div>
+{% else %}
+<p>No posts yet. Follow some people or make your first post!</p>
+{% endfor %}
+{% endblock %}

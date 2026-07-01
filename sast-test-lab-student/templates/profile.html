@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ profile_user['username'] }}</h1>
+
+<div class="bio">{{ bio_html | safe }}</div>
+
+{% if viewer and viewer['id'] != profile_user['id'] %}
+<p><a href="/connect/{{ profile_user['id'] }}">Connect</a></p>
+{% endif %}
+
+<h2>Posts</h2>
+{% for post in posts %}
+<div class="post">
+    <p>{{ post['body'] | safe }}</p>
+    {% if post['image'] %}<img src="/static/uploads/{{ post['image'] }}">{% endif %}
+    <small>{{ post['created_at'] }}</small>
+</div>
+{% else %}
+<p>No posts yet.</p>
+{% endfor %}
+{% endblock %}

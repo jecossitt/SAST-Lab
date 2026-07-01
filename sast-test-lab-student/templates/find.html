@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Find users</h1>
+<form method="get" action="/find">
+    <input name="q" value="{{ q }}" placeholder="Search by username">
+    <button type="submit">Search</button>
+</form>
+<ul>
+{% for r in rows %}
+    <li><a href="/user/{{ r['id'] }}">{{ r['username'] }}</a></li>
+{% else %}
+    <li>No matches.</li>
+{% endfor %}
+</ul>
+{% endblock %}
